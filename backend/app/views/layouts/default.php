@@ -4,16 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $this->escape($title ?? "Student Management System") ?></title>
+    <!-- Tailwind -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Toastify CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
 </head>
 <body class="h-full">
     <?php if (isset($noLayout) && $noLayout): ?>
         <?= $content ?>
-    <?php
-        // Check Role
-        // Check Role
-        else: ?>
+    <?php else: ?>
 
     <div class="min-h-full">
         <!-- Sidebar (Desktop) -->
@@ -32,7 +33,6 @@
                         $isAdmin = ($_SESSION["user_role"] ?? "") === "admin";
                         ?>
 
-                        <!-- Dashboard: Visible to Everyone -->
                         <a href="/dashboard" class="<?= $isDashboard
                             ? "bg-gray-900 text-white"
                             : "text-gray-300 hover:bg-gray-700 hover:text-white" ?> group flex items-center px-2 py-2 text-sm font-medium rounded-md">
@@ -40,7 +40,6 @@
                             Dashboard
                         </a>
 
-                        <!-- Students: Visible ONLY to Admin -->
                         <?php if ($isAdmin): ?>
                         <a href="/students" class="<?= $isStudents
                             ? "bg-gray-900 text-white"
@@ -70,7 +69,6 @@
                         ) ?></h2>
                     </div>
                     <div class="ml-4 flex items-center md:hidden">
-                        <!-- Mobile menu button placeholder -->
                         <button type="button" onclick="document.querySelector('.md\\:hidden.sidebar-mobile').classList.toggle('hidden')" class="text-gray-500 hover:text-gray-700">
                             <i class="fas fa-bars text-xl"></i>
                         </button>
@@ -78,13 +76,13 @@
                     <div class="hidden md:ml-4 md:flex md:items-center">
                         <span class="text-sm text-gray-500 mr-2">Logged in as</span>
                         <span class="text-sm font-medium text-gray-900"><?= $this->escape(
-                            $_SESSION["user_name"] ?? "Admin",
+                            $_SESSION["user_name"] ?? "User",
                         ) ?></span>
                     </div>
                 </div>
             </div>
 
-            <!-- Mobile Sidebar (Hidden by default) -->
+            <!-- Mobile Sidebar -->
             <div class="sidebar-mobile hidden fixed inset-0 z-40 md:hidden" role="dialog" aria-modal="true">
                 <div class="fixed inset-0 bg-gray-600 bg-opacity-75" onclick="this.parentElement.classList.add('hidden')"></div>
                 <div class="relative flex w-full max-w-xs flex-1 flex-col bg-gray-800 pt-5 pb-4">
@@ -96,7 +94,9 @@
                     </div>
                     <nav class="mt-5 space-y-1 px-2">
                         <a href="/dashboard" class="text-white block px-3 py-2 rounded-md text-base font-medium">Dashboard</a>
+                        <?php if ($isAdmin): ?>
                         <a href="/students" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Students</a>
+                        <?php endif; ?>
                         <a href="/auth/logout" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium mt-4">Sign Out</a>
                     </nav>
                 </div>
@@ -106,19 +106,6 @@
             <main class="flex-1">
                 <div class="py-6">
                     <div class="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-                        <!-- Flash Messages -->
-                        <?php if ($flashSuccess = $this->flash("success")): ?>
-                            <div class="mb-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative">
-                                <?= $this->escape($flashSuccess) ?>
-                            </div>
-                        <?php endif; ?>
-
-                        <?php if ($flashError = $this->flash("error")): ?>
-                            <div class="mb-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative">
-                                <?= $this->escape($flashError) ?>
-                            </div>
-                        <?php endif; ?>
-
                         <?= $content ?>
                     </div>
                 </div>
@@ -126,5 +113,31 @@
         </div>
     </div>
     <?php endif; ?>
+
+    <!-- Toastify Logic for Dashboard -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script>
+        <?php if ($success = $this->flash("success")): ?>
+            Toastify({
+                text: "<?= $this->escape($success) ?>",
+                duration: 4000,
+                close: true,
+                gravity: "top",
+                position: "right",
+                style: { background: "#10B981" }
+            }).showToast();
+        <?php endif; ?>
+
+        <?php if ($error = $this->flash("error")): ?>
+            Toastify({
+                text: "<?= $this->escape($error) ?>",
+                duration: 4000,
+                close: true,
+                gravity: "top",
+                position: "right",
+                style: { background: "#EF4444" }
+            }).showToast();
+        <?php endif; ?>
+    </script>
 </body>
 </html>

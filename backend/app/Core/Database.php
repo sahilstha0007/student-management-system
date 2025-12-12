@@ -13,29 +13,29 @@ class Database
 
     private function __construct()
     {
-        // Load environment variables safely
+        // 1. Load .env if available
         try {
-            // Check if Dotenv class exists before using it
             if (class_exists(Dotenv::class)) {
                 $dotenv = Dotenv::createImmutable(__DIR__ . "/../../");
                 $dotenv->safeLoad();
             }
         } catch (\Exception $e) {
-            // Ignore if already loaded or file missing
+            // Ignore missing .env
         }
 
-        // Helper to get env vars reliably across Docker/Local
-        $env = function ($key, $default = "") {
+        // 2. Helper to find variables
+        $env = function ($key, $default) {
             return $_ENV[$key] ?? ($_SERVER[$key] ?? getenv($key)) ?: $default;
         };
 
+        // 3. Config with Hardcoded Fallbacks (Matches Docker Compose)
         $this->config = [
             "host" => $env("DB_HOST", "mysql"),
             "port" => $env("DB_PORT", "3306"),
             "dbname" => $env("DB_NAME", "sms_db"),
-            "charset" => "utf8mb4",
             "username" => $env("DB_USER", "sms_user"),
-            "password" => $env("DB_PASSWORD", ""),
+            "password" => $env("DB_PASSWORD", "StrongPassword123!"),
+            "charset" => "utf8mb4",
         ];
 
         $this->connect();
@@ -66,11 +66,14 @@ class Database
                 ],
             );
         } catch (PDOException $e) {
-            // Log error properly
-            error_log("Database connection failed: " . $e->getMessage());
-            // Rethrow specific message so the UI can catch it
-            throw new \Exception(
-                "Database connection failed: " . $e->getMessage(),
+            die(
+                "<div style='color:red;padding:20px;border:2px solid red;'>
+                <h1>Database Connection Failed</h1>
+                <p><strong>Host:</strong> {$this->config["host"]}</p>
+                <p><strong>Error:</strong> " .
+                    $e->getMessage() .
+                    "</p>
+                </div>"
             );
         }
     }
@@ -80,50 +83,29 @@ class Database
         return $this->connection;
     }
 
+    public function prepare($sql)
+    {
+        return $this->connection->prepare($sql);
+    }
+    public function query($sql)
+    {
+        return $this->connection->query($sql);
+    }
+    public function lastInsertId()
+    {
+        return $this->connection->lastInsertId();
+    }
     public function beginTransaction()
     {
         return $this->connection->beginTransaction();
     }
-
     public function commit()
     {
         return $this->connection->commit();
     }
-
     public function rollBack()
     {
         return $this->connection->rollBack();
-    }
-
-    public function executeQuery($sql, $params = [])
-    {
-        try {
-            $stmt = $this->connection->prepare($sql);
-
-            foreach ($params as $key => $value) {
-                $type = $this->getPdoType($value);
-                $stmt->bindValue($key, $value, $type);
-            }
-
-            $stmt->execute();
-            return $stmt;
-        } catch (PDOException $e) {
-            error_log("Query execution failed: " . $e->getMessage());
-            throw new \Exception("Database query failed.");
-        }
-    }
-
-    private function getPdoType($value)
-    {
-        if (is_int($value)) {
-            return PDO::PARAM_INT;
-        } elseif (is_bool($value)) {
-            return PDO::PARAM_BOOL;
-        } elseif (is_null($value)) {
-            return PDO::PARAM_NULL;
-        } else {
-            return PDO::PARAM_STR;
-        }
     }
 
     private function __clone() {}

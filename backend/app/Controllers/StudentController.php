@@ -11,7 +11,14 @@ class StudentController extends Controller
     public function __construct()
     {
         parent::__construct();
-        $this->requireAuth();
+        $this->requireAuth(); // Must be logged in
+
+        // NEW: Check if role is admin
+        if ($this->session->get("user_role") !== "admin") {
+            $this->session->setFlash("error", "Access Denied: Admins only.");
+            $this->redirect("/dashboard");
+        }
+
         $this->studentModel = new Student();
     }
 
@@ -32,7 +39,9 @@ class StudentController extends Controller
         );
         $total = $this->studentModel->countAll($search, $department);
         $totalPages = ceil($total / $perPage);
-        $departments = $this->studentModel->getDepartments();
+
+        // Pass the fixed list to the view
+        $departments = Student::getDepartmentsList();
 
         $this->view
             ->setData([
@@ -54,7 +63,7 @@ class StudentController extends Controller
             return;
         }
 
-        $departments = $this->studentModel->getDepartments();
+        $departments = Student::getDepartmentsList();
         $this->view
             ->setData("departments", $departments)
             ->setData("title", "Add Student")
@@ -68,15 +77,18 @@ class StudentController extends Controller
         $data = [
             "name" => $_POST["name"] ?? "",
             "email" => $_POST["email"] ?? "",
+            "password" => $_POST["password"] ?? "", // Capture password
             "phone" => $_POST["phone"] ?? "",
             "department" => $_POST["department"] ?? "",
             "address" => $_POST["address"] ?? "",
             "notes" => $_POST["notes"] ?? "",
         ];
 
+        // Validate Password (Required)
         $errors = $this->validateInput($data, [
             "name" => "required|min:2",
             "email" => "required|email",
+            "password" => "required|min:6",
             "phone" => "required",
             "department" => "required",
         ]);
@@ -99,7 +111,7 @@ class StudentController extends Controller
             $this->session->setFlash("error", "Database error occurred.");
         }
 
-        $departments = $this->studentModel->getDepartments();
+        $departments = Student::getDepartmentsList();
         $this->session->setFlash("old_data", $data);
         $this->view
             ->setData("errors", $errors)
@@ -121,7 +133,7 @@ class StudentController extends Controller
             return;
         }
 
-        $departments = $this->studentModel->getDepartments();
+        $departments = Student::getDepartmentsList();
         $this->session->setFlash("old_data", $student);
 
         $this->view
@@ -138,18 +150,26 @@ class StudentController extends Controller
         $data = [
             "name" => $_POST["name"] ?? "",
             "email" => $_POST["email"] ?? "",
+            "password" => $_POST["password"] ?? "", // Capture password
             "phone" => $_POST["phone"] ?? "",
             "department" => $_POST["department"] ?? "",
             "address" => $_POST["address"] ?? "",
             "notes" => $_POST["notes"] ?? "",
         ];
 
-        $errors = $this->validateInput($data, [
+        // Password is NOT required on edit (only if changing)
+        $rules = [
             "name" => "required|min:2",
             "email" => "required|email",
             "phone" => "required",
             "department" => "required",
-        ]);
+        ];
+
+        if (!empty($data["password"])) {
+            $rules["password"] = "min:6";
+        }
+
+        $errors = $this->validateInput($data, $rules);
 
         if (empty($errors)) {
             if ($this->studentModel->update($id, $data)) {
@@ -162,7 +182,7 @@ class StudentController extends Controller
             }
         }
 
-        $departments = $this->studentModel->getDepartments();
+        $departments = Student::getDepartmentsList();
         $this->session->setFlash("old_data", $data);
         $this->view
             ->setData("errors", $errors)
@@ -171,27 +191,12 @@ class StudentController extends Controller
             ->render("students/edit");
     }
 
-    public function view($id)
-    {
-        $student = $this->studentModel->findById($id);
-        if (!$student) {
-            $this->redirect("/students");
-        }
-        $this->view
-            ->setData("student", $student)
-            ->setData("title", $student["name"])
-            ->render("students/view");
-    }
-
     public function delete($id)
     {
         if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $this->validateCsrfToken();
             $this->studentModel->delete($id);
-            $this->session->setFlash(
-                "success",
-                "Student deleted successfully.",
-            );
+            $this->session->setFlash("success", "Student deleted.");
         }
         $this->redirect("/students");
     }

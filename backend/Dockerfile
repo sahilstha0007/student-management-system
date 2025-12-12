@@ -2,7 +2,7 @@
 FROM php:8.2-fpm-alpine
 
 # Install system dependencies
-# We install extensions AND Redis here while build tools (autoconf, make) are present
+# install extensions AND Redis here while build tools (autoconf, make) are present
 RUN apk update && apk add --no-cache \
     git \
     curl \

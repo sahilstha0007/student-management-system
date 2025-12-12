@@ -37,6 +37,17 @@
 ][0] ?></p><?php endif; ?>
                 </div>
 
+                <!-- Password Field (Required for Creation) -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Assign Password</label>
+                    <input type="password" name="password" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm p-2 border">
+                    <?php if (
+                        isset($errors["password"])
+                    ): ?><p class="text-red-500 text-xs mt-1"><?= $errors[
+    "password"
+][0] ?></p><?php endif; ?>
+                </div>
+
                 <!-- Phone -->
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Phone</label>
@@ -50,17 +61,21 @@
 ][0] ?></p><?php endif; ?>
                 </div>
 
-                <!-- Department -->
+                <!-- Department Dropdown -->
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Department</label>
-                    <input type="text" name="department" list="dept-list" value="<?= $this->old(
-                        "department",
-                    ) ?>" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm p-2 border">
-                    <datalist id="dept-list">
+                    <select name="department" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm p-2 border bg-white">
+                        <option value="">Select a Department</option>
                         <?php foreach ($departments as $dept): ?>
-                        <option value="<?= $this->escape($dept) ?>">
+                            <option value="<?= $this->escape(
+                                $dept,
+                            ) ?>" <?= $this->old("department") === $dept
+    ? "selected"
+    : "" ?>>
+                                <?= $this->escape($dept) ?>
+                            </option>
                         <?php endforeach; ?>
-                    </datalist>
+                    </select>
                     <?php if (
                         isset($errors["department"])
                     ): ?><p class="text-red-500 text-xs mt-1"><?= $errors[

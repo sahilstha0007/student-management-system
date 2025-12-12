@@ -12,7 +12,9 @@
             <input type="text" name="search" placeholder="Search..." value="<?= $this->escape(
                 $search,
             ) ?>" class="border p-2 rounded w-full">
-            <select name="department" class="border p-2 rounded w-full">
+
+            <!-- Updated Dropdown -->
+            <select name="department" class="border p-2 rounded w-full bg-white">
                 <option value="">All Departments</option>
                 <?php foreach ($departments as $dept): ?>
                     <option value="<?= $this->escape(
@@ -22,11 +24,12 @@
                     </option>
                 <?php endforeach; ?>
             </select>
+
             <button type="submit" class="bg-gray-800 text-white px-4 py-2 rounded">Filter</button>
         </form>
     </div>
 
-    <!-- Table -->
+    <!-- Table (Same as before) -->
     <div class="bg-white shadow rounded-lg overflow-hidden">
         <table class="min-w-full divide-y divide-gray-200">
             <thead class="bg-gray-50">

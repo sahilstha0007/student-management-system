@@ -10,7 +10,10 @@
 <body class="h-full">
     <?php if (isset($noLayout) && $noLayout): ?>
         <?= $content ?>
-    <?php else: ?>
+    <?php
+        // Check Role
+        // Check Role
+        else: ?>
 
     <div class="min-h-full">
         <!-- Sidebar (Desktop) -->
@@ -26,8 +29,10 @@
                         $uri = $_SERVER["REQUEST_URI"] ?? "/";
                         $isDashboard = $uri === "/dashboard" || $uri === "/";
                         $isStudents = strpos($uri, "/students") === 0;
+                        $isAdmin = ($_SESSION["user_role"] ?? "") === "admin";
                         ?>
 
+                        <!-- Dashboard: Visible to Everyone -->
                         <a href="/dashboard" class="<?= $isDashboard
                             ? "bg-gray-900 text-white"
                             : "text-gray-300 hover:bg-gray-700 hover:text-white" ?> group flex items-center px-2 py-2 text-sm font-medium rounded-md">
@@ -35,12 +40,15 @@
                             Dashboard
                         </a>
 
+                        <!-- Students: Visible ONLY to Admin -->
+                        <?php if ($isAdmin): ?>
                         <a href="/students" class="<?= $isStudents
                             ? "bg-gray-900 text-white"
                             : "text-gray-300 hover:bg-gray-700 hover:text-white" ?> group flex items-center px-2 py-2 text-sm font-medium rounded-md">
                             <i class="fas fa-users mr-3 flex-shrink-0 h-6 w-6 text-center pt-1"></i>
                             Students
                         </a>
+                        <?php endif; ?>
                     </nav>
                 </div>
                 <div class="bg-gray-900 px-4 py-4">

@@ -36,3 +36,113 @@ Stack trace:
 [11-Dec-2025 16:49:27 UTC] Application error: Unclosed '{' on line 5
 [11-Dec-2025 16:53:35 UTC] Application error: syntax error, unexpected token "<", expecting end of file
 [11-Dec-2025 17:26:35 UTC] Application error: SQLSTATE[HY093]: Invalid parameter number
+[12-Dec-2025 13:56:45 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'password' in 'field list' in Command line code:6
+Stack trace:
+#0 Command line code(6): PDO->query()
+#1 {main}
+  thrown in Command line code on line 6
+[12-Dec-2025 14:08:58 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'password' in 'field list' in Command line code:7
+Stack trace:
+#0 Command line code(7): PDO->query()
+#1 {main}
+  thrown in Command line code on line 7
+[12-Dec-2025 14:35:59 UTC] Application error: View file not found: /var/www/html/app/Core/../views/auth/register.php
+[12-Dec-2025 14:36:31 UTC] Application error: View file not found: /var/www/html/app/Core/../views/auth/register.php
+[12-Dec-2025 14:36:35 UTC] Application error: View file not found: /var/www/html/app/Core/../views/auth/register.php
+[12-Dec-2025 14:36:44 UTC] Application error: View file not found: /var/www/html/app/Core/../views/auth/register.php
+[12-Dec-2025 14:39:34 UTC] Application error: View file not found: /var/www/html/app/Core/../views/auth/register.php
+[12-Dec-2025 14:39:35 UTC] Application error: View file not found: /var/www/html/app/Core/../views/auth/register.php
+[12-Dec-2025 14:39:36 UTC] Application error: View file not found: /var/www/html/app/Core/../views/auth/register.php
+[12-Dec-2025 14:39:44 UTC] Application error: View file not found: /var/www/html/app/Core/../views/auth/register.php
+[12-Dec-2025 15:03:21 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 16
+[12-Dec-2025 15:03:21 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:03:21 UTC] PHP Warning:  Undefined array key "DB_NAME" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:03:21 UTC] PHP Warning:  Undefined array key "DB_USER" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:03:21 UTC] PHP Warning:  Undefined array key "DB_PASSWORD" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:06:14 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 16
+[12-Dec-2025 15:06:14 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:06:14 UTC] PHP Warning:  Undefined array key "DB_NAME" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:06:14 UTC] PHP Warning:  Undefined array key "DB_USER" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:06:14 UTC] PHP Warning:  Undefined array key "DB_PASSWORD" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:06:15 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 16
+[12-Dec-2025 15:06:15 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:06:15 UTC] PHP Warning:  Undefined array key "DB_NAME" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:06:15 UTC] PHP Warning:  Undefined array key "DB_USER" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:06:15 UTC] PHP Warning:  Undefined array key "DB_PASSWORD" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:06:15 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 16
+[12-Dec-2025 15:06:15 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:06:15 UTC] PHP Warning:  Undefined array key "DB_NAME" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:06:15 UTC] PHP Warning:  Undefined array key "DB_USER" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:06:15 UTC] PHP Warning:  Undefined array key "DB_PASSWORD" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:08:10 UTC] syntax error, unexpected token "<", expecting end of file
+[12-Dec-2025 15:08:18 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 16
+[12-Dec-2025 15:08:18 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:08:18 UTC] PHP Warning:  Undefined array key "DB_NAME" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:08:18 UTC] PHP Warning:  Undefined array key "DB_USER" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:08:18 UTC] PHP Warning:  Undefined array key "DB_PASSWORD" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:08:19 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 16
+[12-Dec-2025 15:08:19 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:08:19 UTC] PHP Warning:  Undefined array key "DB_NAME" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:08:19 UTC] PHP Warning:  Undefined array key "DB_USER" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:08:19 UTC] PHP Warning:  Undefined array key "DB_PASSWORD" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:49 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 16
+[12-Dec-2025 15:09:49 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:49 UTC] PHP Warning:  Undefined array key "DB_NAME" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:49 UTC] PHP Warning:  Undefined array key "DB_USER" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:49 UTC] PHP Warning:  Undefined array key "DB_PASSWORD" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:49 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 16
+[12-Dec-2025 15:09:49 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:49 UTC] PHP Warning:  Undefined array key "DB_NAME" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:49 UTC] PHP Warning:  Undefined array key "DB_USER" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:49 UTC] PHP Warning:  Undefined array key "DB_PASSWORD" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 16
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_NAME" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_USER" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_PASSWORD" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 16
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_NAME" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_USER" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_PASSWORD" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 16
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_NAME" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_USER" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_PASSWORD" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 16
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_NAME" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_USER" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_PASSWORD" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 16
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_NAME" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_USER" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:50 UTC] PHP Warning:  Undefined array key "DB_PASSWORD" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:51 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 16
+[12-Dec-2025 15:09:51 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:51 UTC] PHP Warning:  Undefined array key "DB_NAME" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:51 UTC] PHP Warning:  Undefined array key "DB_USER" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:51 UTC] PHP Warning:  Undefined array key "DB_PASSWORD" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:51 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 16
+[12-Dec-2025 15:09:51 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:51 UTC] PHP Warning:  Undefined array key "DB_NAME" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:51 UTC] PHP Warning:  Undefined array key "DB_USER" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:51 UTC] PHP Warning:  Undefined array key "DB_PASSWORD" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:51 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 16
+[12-Dec-2025 15:09:51 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:51 UTC] PHP Warning:  Undefined array key "DB_NAME" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:51 UTC] PHP Warning:  Undefined array key "DB_USER" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:51 UTC] PHP Warning:  Undefined array key "DB_PASSWORD" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:52 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 16
+[12-Dec-2025 15:09:52 UTC] PHP Warning:  Undefined array key "DB_HOST" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:52 UTC] PHP Warning:  Undefined array key "DB_NAME" in /var/www/html/public/check.php on line 23
+[12-Dec-2025 15:09:52 UTC] PHP Warning:  Undefined array key "DB_USER" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:09:52 UTC] PHP Warning:  Undefined array key "DB_PASSWORD" in /var/www/html/public/check.php on line 24
+[12-Dec-2025 15:12:00 UTC] syntax error, unexpected token "<"
+[12-Dec-2025 15:19:28 UTC] SQLSTATE[HY093]: Invalid parameter number
+[12-Dec-2025 15:21:44 UTC] Class "App\Controllers\AuthController" not found
+[12-Dec-2025 15:21:45 UTC] Class "App\Controllers\AuthController" not found
+[12-Dec-2025 15:21:46 UTC] Class "App\Controllers\AuthController" not found
+[12-Dec-2025 15:21:57 UTC] Class "App\Controllers\AuthController" not found

@@ -2,7 +2,6 @@
 namespace App\Models;
 
 use App\Core\Database;
-use PDO;
 
 class User
 {
@@ -28,6 +27,25 @@ class User
         $stmt = $this->db->prepare($sql);
         $stmt->execute([":id" => $id]);
         return $stmt->fetch();
+    }
+
+    public function create($data)
+    {
+        // Default to 'user' role if not specified
+        $role = $data["role"] ?? "user";
+
+        $sql = "INSERT INTO {$this->table} (name, email, password, role, created_at)
+                VALUES (:name, :email, :password, :role, NOW())";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([
+            ":name" => $data["name"],
+            ":email" => $data["email"],
+            ":password" => password_hash($data["password"], PASSWORD_DEFAULT),
+            ":role" => $role,
+        ]);
+
+        return $this->db->lastInsertId();
     }
 
     public function updatePassword($userId, $newPassword)

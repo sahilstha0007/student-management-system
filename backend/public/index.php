@@ -1,74 +1,55 @@
 <?php
-// Start output buffering
-ob_start();
+// backend/public/index.php
 
-// Load Composer autoloader
+// 1. Output Buffering & Error Handling
+ob_start();
+ini_set("display_errors", 1);
+error_reporting(E_ALL);
+
+// 2. Load Composer
 require_once __DIR__ . "/../vendor/autoload.php";
 
-// Load environment variables
+// 3. Load Environment (Safe Mode)
 try {
     $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . "/../");
-    $dotenv->load();
+    $dotenv->safeLoad();
 } catch (Throwable $e) {
-    // If .env is missing, continue (environment might be set via Docker)
+    // Continue even if .env is missing
 }
 
-// Helper to get env vars reliably (checks $_ENV, $_SERVER, and getenv)
-function env($key, $default = null)
-{
-    return $_ENV[$key] ?? ($_SERVER[$key] ?? getenv($key)) ?: $default;
-}
-
-// Start session
+// 4. Session
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Error reporting - Force ON for debugging right now
-error_reporting(E_ALL);
-ini_set("display_errors", 1);
-
-// Set timezone
+// 5. Timezone & Headers
 date_default_timezone_set("UTC");
-
-// Security headers
 header("X-Frame-Options: DENY");
-header("X-Content-Type-Options: nosniff");
 header("X-XSS-Protection: 1; mode=block");
-header("Referrer-Policy: strict-origin-when-cross-origin");
 
-// Start application
+// 6. Run Application
 use App\Core\App;
 
 try {
     $app = new App();
 } catch (Throwable $e) {
-    http_response_code(500);
-
-    echo '<div style="font-family:sans-serif; padding:20px; background:#ffebeb; border: 1px solid #ffcccc;">';
-    echo "<h3>Application Error</h3>";
+    // Catch Fatal Errors and display them nicely
+    http_response_code(200);
+    echo '<div style="font-family:sans-serif; background:#ffebeb; border:1px solid red; padding:20px; margin:20px;">';
+    echo '<h2 style="color:red; margin-top:0;">System Error</h2>';
     echo "<p><strong>Message:</strong> " .
         htmlspecialchars($e->getMessage()) .
         "</p>";
-
-    // Debug Info
-    echo "<hr>";
-    echo "<h4>Debug Information:</h4>";
-    echo "<ul>";
-    echo "<li><strong>APP_ENV:</strong> " .
-        htmlspecialchars(env("APP_ENV", "Not Set")) .
-        "</li>";
-    echo "<li><strong>DB_HOST:</strong> " .
-        htmlspecialchars(env("DB_HOST", "Not Set")) .
-        "</li>";
-    echo "<li><strong>DB_NAME:</strong> " .
-        htmlspecialchars(env("DB_NAME", "Not Set")) .
-        "</li>";
-    echo "</ul>";
+    echo "<p><strong>File:</strong> " .
+        $e->getFile() .
+        " (Line " .
+        $e->getLine() .
+        ")</p>";
+    echo '<pre style="background:white; padding:10px; overflow:auto;">' .
+        $e->getTraceAsString() .
+        "</pre>";
     echo "</div>";
-
-    error_log("Application error: " . $e->getMessage());
+    error_log($e->getMessage());
 }
 
-// Flush output buffer
 ob_end_flush();

@@ -9,6 +9,7 @@ return array(
     'App\\Controllers\\Api\\StudentApiController' => $baseDir . '/app/Controllers/Api/StudentApiController.php',
     'App\\Controllers\\AuthController' => $baseDir . '/app/Controllers/AuthController.php',
     'App\\Controllers\\DashboardController' => $baseDir . '/app/Controllers/DashboardController.php',
+    'App\\Controllers\\PortalController' => $baseDir . '/app/Controllers/PortalController.php',
     'App\\Controllers\\StudentController' => $baseDir . '/app/Controllers/StudentController.php',
     'App\\Core\\App' => $baseDir . '/app/Core/App.php',
     'App\\Core\\Controller' => $baseDir . '/app/Core/Controller.php',

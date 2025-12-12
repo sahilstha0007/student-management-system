@@ -11,6 +11,7 @@
             <?php $errors = $this->flash("errors") ?? []; ?>
 
             <div class="grid grid-cols-1 gap-6">
+                <!-- Name -->
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Full Name</label>
                     <input type="text" name="name" value="<?= $this->old(
@@ -19,6 +20,7 @@
                     ) ?>" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm p-2 border">
                 </div>
 
+                <!-- Email -->
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Email</label>
                     <input type="email" name="email" value="<?= $this->old(
@@ -27,6 +29,18 @@
                     ) ?>" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm p-2 border">
                 </div>
 
+                <!-- Password (Optional) -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">New Password (Leave blank to keep current)</label>
+                    <input type="password" name="password" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm p-2 border" placeholder="••••••">
+                    <?php if (
+                        isset($errors["password"])
+                    ): ?><p class="text-red-500 text-xs mt-1"><?= $errors[
+    "password"
+][0] ?></p><?php endif; ?>
+                </div>
+
+                <!-- Phone -->
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Phone</label>
                     <input type="text" name="phone" value="<?= $this->old(
@@ -35,14 +49,27 @@
                     ) ?>" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm p-2 border">
                 </div>
 
+                <!-- Department Dropdown -->
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Department</label>
-                    <input type="text" name="department" value="<?= $this->old(
-                        "department",
-                        $student["department"],
-                    ) ?>" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm p-2 border">
+                    <select name="department" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm p-2 border bg-white">
+                        <option value="">Select a Department</option>
+                        <?php foreach ($departments as $dept): ?>
+                            <option value="<?= $this->escape(
+                                $dept,
+                            ) ?>" <?= $this->old(
+    "department",
+    $student["department"],
+) === $dept
+    ? "selected"
+    : "" ?>>
+                                <?= $this->escape($dept) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
                 </div>
 
+                <!-- Notes -->
                 <div>
                     <label class="block text-sm font-medium text-gray-700">Notes</label>
                     <textarea name="notes" rows="3" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm p-2 border"><?= $this->old(

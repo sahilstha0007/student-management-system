@@ -110,6 +110,7 @@ class ComposerStaticInitc8ba278c482a98c68e61ebeb35a13824
         'App\\Controllers\\Api\\StudentApiController' => __DIR__ . '/../..' . '/app/Controllers/Api/StudentApiController.php',
         'App\\Controllers\\AuthController' => __DIR__ . '/../..' . '/app/Controllers/AuthController.php',
         'App\\Controllers\\DashboardController' => __DIR__ . '/../..' . '/app/Controllers/DashboardController.php',
+        'App\\Controllers\\PortalController' => __DIR__ . '/../..' . '/app/Controllers/PortalController.php',
         'App\\Controllers\\StudentController' => __DIR__ . '/../..' . '/app/Controllers/StudentController.php',
         'App\\Core\\App' => __DIR__ . '/../..' . '/app/Core/App.php',
         'App\\Core\\Controller' => __DIR__ . '/../..' . '/app/Core/Controller.php',
